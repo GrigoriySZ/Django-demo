@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Перед выводом формы мы подключаем CSRF-токен -->
+    <h2>Добавить статью</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Опубликовать</button>
+    </form>
+
+    <h1>Список статей</h1>
+    <!-- Циклом выводим все статьи -->
+    {% for art in articles %} 
+        <div class="card">
+            <h2>{{ art.title }}</h2>
+            <p>{{ art.content }}</p>
+        </div>
+        <!-- Блок на случай отстуствия данных в БД -->
+        {% empty %}
+        <p>Статей пока нет</p>
+    {% endfor %}
+</body>
+</html>
